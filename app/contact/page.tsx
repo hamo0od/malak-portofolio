@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 };
 
 const links = [
-  { label: "Email", href: "mailto:malak.ashraf.design@gmail.com", icon: Mail },
-  { label: "WhatsApp", href: "https://wa.me/", icon: MessageCircle },
+  { label: "Email", href: "mailto:malakashra506@gmail.com", icon: Mail },
+  { label: "WhatsApp", href: "https://wa.me/201022892574", icon: MessageCircle },
   { label: "Instagram", href: "https://www.instagram.com/", icon: Instagram },
   { label: "LinkedIn", href: "https://www.linkedin.com/", icon: Linkedin }
 ];
