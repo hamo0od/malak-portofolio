@@ -7,7 +7,7 @@ const config: Config = {
       colors: {
         ink: "#171513",
         paper: "#f6f1ea",
-        clay: "#b9674d",
+        clay: "#88442c",
         rose: "#d47b91",
         moss: "#63715c",
         graphite: "#34383c",

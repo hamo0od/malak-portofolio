@@ -44,10 +44,13 @@ export default async function ProjectPage({ params }: Props) {
   const currentIndex = projects.findIndex((item) => item.slug === project.slug);
   const previous = projects[(currentIndex - 1 + projects.length) % projects.length];
   const next = projects[(currentIndex + 1) % projects.length];
+  const pair = project.processPair;
+  const gallery = project.images.filter((src) => src !== pair?.drawing && src !== pair?.render);
+  const technicalCover = project.technicalImages?.includes(project.coverImage);
 
   return (
-    <main className="pt-20">
-      <section className="px-4 py-12 sm:px-6 lg:px-8">
+    <main className="portfolio-shell">
+      <section className="py-10 sm:py-12">
         <div className="mx-auto max-w-7xl">
           <Link href="/work" className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-ink/70 transition hover:text-ink">
             <ArrowLeft size={16} /> Back to work
@@ -55,39 +58,52 @@ export default async function ProjectPage({ params }: Props) {
           <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
             <Reveal>
               <div>
-                <p className="text-sm font-bold uppercase tracking-[0.18em] text-clay">{project.category}</p>
-                <h1 className="mt-4 font-display text-5xl font-semibold leading-tight text-ink sm:text-7xl">{project.title}</h1>
-                <p className="mt-5 text-lg leading-8 text-ink/65">{project.description}</p>
+                <h1 className="font-display text-5xl font-medium leading-tight text-ink sm:text-7xl">{project.title}</h1>
+                <p className="mt-3 text-sm font-semibold text-clay">{project.category}</p>
+                <p className="mt-4 text-lg leading-8 text-ink/70">{project.description}</p>
               </div>
             </Reveal>
-            <Reveal delay={0.12}>
+            {(project.year || project.role || project.tools?.length) && <Reveal delay={0.12}>
               <div className="grid grid-cols-2 gap-3 rounded-lg border border-ink/10 bg-pearl p-4">
-                <Info label="Year" value={project.year} />
-                <Info label="Role" value={project.role} />
-                <Info label="Tools" value={project.tools.join(", ")} wide />
+                {project.year && <Info label="Year" value={project.year} />}
+                {project.role && <Info label="Role" value={project.role} />}
+                {project.tools?.length && <Info label="Tools" value={project.tools.join(", ")} wide />}
               </div>
-            </Reveal>
+            </Reveal>}
           </div>
           <Reveal delay={0.18}>
-            <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-lg bg-ink/5 shadow-soft">
-              <Image src={project.coverImage} alt={project.title} fill priority sizes="100vw" className="object-cover" />
+            <div className={`relative mt-10 aspect-video overflow-hidden ${technicalCover ? "bg-white" : "bg-ink/5"}`}>
+              <Image src={project.coverImage} alt={project.captions?.[project.coverImage] ?? project.title} fill priority sizes="94vw" className={technicalCover ? "object-contain" : "object-cover"} />
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="px-4 py-14 sm:px-6 lg:px-8">
+      {pair && (
+        <section aria-labelledby="process-pair" className="border-t border-ink/15 py-8 sm:py-12">
+          <h2 id="process-pair" className="font-display text-4xl">From drawing to render</h2>
+          <p className="mt-3 max-w-prose text-lg leading-8 text-ink/75">{pair.explanation}</p>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <ProjectFigure src={pair.drawing} label="Floor plans and sections" caption="Floor plans and sections" technical />
+            <ProjectFigure src={pair.render} label="Kitchen and dining area in the interior render" caption="Interior perspective" />
+          </div>
+        </section>
+      )}
+
+      <section className="py-8 sm:py-12">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.75fr_1fr]">
           <Reveal>
             <div className="sticky top-28">
-              <p className="text-sm font-bold uppercase tracking-[0.18em] text-moss">Concept Statement</p>
-              <h2 className="mt-3 font-display text-4xl font-semibold text-ink">{project.concept}</h2>
+              <h2 className="font-display text-3xl text-ink">Design concept</h2>
+              <p className="mt-3 max-w-prose text-lg leading-8 text-ink/75">{project.concept}</p>
             </div>
           </Reveal>
           <Reveal delay={0.08}>
             <div className="space-y-10">
-              <TextBlock title="Problem / brief" body={project.brief} />
-              <div>
+              {project.brief && <TextBlock title="Project brief" body={project.brief} />}
+              {project.contribution && <TextBlock title="Portfolio contribution" body={project.contribution} />}
+              {project.designDecision && <TextBlock title="Design decision" body={project.designDecision} />}
+              {project.process && <div>
                 <h3 className="font-display text-3xl font-semibold text-ink">Design process</h3>
                 <div className="mt-5 space-y-4">
                   {project.process.map((step, index) => (
@@ -97,9 +113,9 @@ export default async function ProjectPage({ params }: Props) {
                     </div>
                   ))}
                 </div>
-              </div>
-              <TextBlock title="Final outcome" body={project.outcome} />
-              <TextBlock title="What I learned" body={project.learned} />
+              </div>}
+              {project.outcome && <TextBlock title="Final outcome" body={project.outcome} />}
+              {project.learned && <TextBlock title="What I learned" body={project.learned} />}
               {project.documents && (
                 <div>
                   <h3 className="font-display text-3xl font-semibold text-ink">Project documents</h3>
@@ -117,22 +133,22 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="px-4 py-14 sm:px-6 lg:px-8">
+      <section className="py-8 sm:py-12">
         <div className="mx-auto max-w-7xl">
-          <p className="mb-6 text-sm font-bold uppercase tracking-[0.18em] text-clay">Moodboards, sketches, final outcomes</p>
+          <h2 className="mb-6 font-display text-4xl">Project gallery</h2>
           <div className="grid gap-4 sm:grid-cols-2">
-            {project.images.map((src, index) => (
+            {gallery.map((src, index) => (
               <Reveal key={src} delay={index * 0.05}>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-ink/10 bg-pearl">
-                  <Image src={src} alt={`${project.title} image ${index + 1}`} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-                </div>
+                <ProjectFigure src={src}
+                  label={project.captions?.[src] ?? `${project.title}, view ${index + 1}`}
+                  caption={project.captions?.[src]} technical={project.technicalImages?.includes(src)} />
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-ink/10 px-4 py-10 sm:px-6 lg:px-8">
+      <section className="border-t border-ink/10 py-10">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           <Link href={`/work/${previous.slug}`} className="inline-flex items-center gap-2 font-semibold text-ink/70 transition hover:text-ink">
             <ArrowLeft size={18} /> {previous.title}
@@ -143,6 +159,23 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
     </main>
+  );
+}
+
+function ProjectFigure({ src, label, caption, technical }: {
+  src: string;
+  label: string;
+  caption?: string;
+  technical?: boolean;
+}) {
+  return (
+    <figure>
+      <a href={src} aria-label={`View full-size image: ${label}`}
+        className={`relative block aspect-[4/3] overflow-hidden ${technical ? "bg-white" : "bg-ink/5"}`}>
+        <Image src={src} alt={label} fill sizes="(min-width: 768px) 46vw, 94vw" className="object-contain" />
+      </a>
+      {caption && <figcaption className="py-2 text-sm text-ink/70">{caption}</figcaption>}
+    </figure>
   );
 }
 

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Malak Ashraf | Applied Arts Portfolio",
     description: "Visual communication, retail interiors, spatial models, and academic design projects.",
-    images: ["/images/pandora-render-01.jpeg"]
+    images: ["/images/pool-terrace-axis.jpeg"]
   }
 };
 

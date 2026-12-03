@@ -2,33 +2,57 @@ export type Project = {
   slug: string;
   title: string;
   category: string;
-  year: string;
-  role: string;
-  tools: string[];
+  year?: string;
+  role?: string;
+  tools?: string[];
   coverImage: string;
   images: string[];
+  captions?: Record<string, string>;
+  technicalImages?: string[];
+  processPair?: {
+    drawing: string;
+    render: string;
+    explanation: string;
+  };
   documents?: { label: string; href: string }[];
   description: string;
   concept: string;
-  brief: string;
-  process: string[];
-  outcome: string;
-  learned: string;
+  brief?: string;
+  designDecision?: string;
+  contribution?: string;
+  process?: string[];
+  outcome?: string;
+  learned?: string;
   featured?: boolean;
 };
 
-export const categories = [
-  "All",
-  "Branding",
-  "Exhibition / Booth Design",
-  "Interior / Retail Concept",
-  "Campaign Design",
-  "Moodboards",
-  "Academic Projects",
-  "Personal Experiments"
-];
-
 export const projects: Project[] = [
+  {
+    slug: "pool-terrace",
+    title: "Pool Terrace",
+    category: "Outdoor Spaces",
+    coverImage: "/images/pool-terrace-axis.jpeg",
+    images: [
+      "/images/pool-terrace-overview.jpeg",
+      "/images/pool-terrace-landscape.jpeg",
+      "/images/pool-terrace-seating.jpeg",
+      "/images/pool-terrace-pergola.jpeg",
+      "/images/pool-terrace-axis.jpeg"
+    ],
+    captions: {
+      "/images/pool-terrace-overview.jpeg": "Pool edge with loungers and shade umbrellas",
+      "/images/pool-terrace-landscape.jpeg": "Planting and striped loungers along the pool",
+      "/images/pool-terrace-seating.jpeg": "Pool deck and timber pergola",
+      "/images/pool-terrace-pergola.jpeg": "Seating and planting beneath the timber pergola",
+      "/images/pool-terrace-axis.jpeg": "Terrace view across the pool toward the pavilion"
+    },
+    description: "An outdoor leisure space shown through five renders, from the open pool deck to the seating beneath a timber pergola.",
+    concept: "The pool anchors the terrace. Pale paving connects the shaded seating, striped loungers, and pockets of planting along the timber fence.",
+    brief: "Design a poolside retreat with room to swim, sunbathe, and gather in the shade. Connect these uses with a clear route around the pool.",
+    contribution: "Outdoor spatial concept and visualization. Five perspectives show the terrace at two scales, from the full pool-to-pavilion view to the seating beneath the pergola.",
+    designDecision: "The timber pergola sits to one side of the pool. This gives the seating its own shaded area while keeping the view across the water to the pavilion open.",
+    featured: true
+  },
   {
     slug: "pandora-retail-experience",
     title: "Pandora Retail Experience",
@@ -98,6 +122,12 @@ export const projects: Project[] = [
     role: "Interior planning, technical drawing, rendering",
     tools: ["AutoCAD", "3D visualization", "Presentation boards"],
     coverImage: "/images/residential-render-02.jpeg",
+    technicalImages: ["/images/apartment-plan-sections.jpeg"],
+    processPair: {
+      drawing: "/images/apartment-plan-sections.jpeg",
+      render: "/images/residential-render-02.jpeg",
+      explanation: "The plan and sections establish how the kitchen and dining areas sit together. The render shows that relationship at eye level, with a pale counter in the foreground and warm timber furniture defining the dining area beyond."
+    },
     images: [
       "/images/residential-render-02.jpeg",
       "/images/apartment-plan-sections.jpeg",
@@ -130,6 +160,7 @@ export const projects: Project[] = [
     role: "Space planning, furnished plan, section drawing",
     tools: ["AutoCAD", "Technical drafting", "Furniture layout"],
     coverImage: "/images/faculty-plan-board.jpeg",
+    technicalImages: ["/images/faculty-plan-board.jpeg"],
     images: ["/images/faculty-plan-board.jpeg"],
     description:
       "A furnished planning board for a faculty ground floor, showing functional zones, circulation, and sectional relationships.",
@@ -152,3 +183,5 @@ export const projects: Project[] = [
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
+
+export const categories = ["All", ...new Set(projects.map((project) => project.category))];

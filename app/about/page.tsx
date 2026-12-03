@@ -18,26 +18,26 @@ const interests = [
 
 export default function AboutPage() {
   return (
-    <main className="px-4 pt-32 sm:px-6 lg:px-8">
+    <main className="portfolio-shell pt-12 sm:pt-16">
       <section className="mx-auto grid max-w-7xl gap-10 pb-20 lg:grid-cols-[0.8fr_1.1fr] lg:items-center">
         <Reveal>
-          <div className="relative min-h-[560px] overflow-hidden rounded-lg shadow-soft">
+          <div className="relative aspect-[4/5] max-h-[580px] overflow-hidden">
             <Image src="/images/malak-ashraf-profile.jpeg" alt="Malak Ashraf" fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_18%]" />
           </div>
         </Reveal>
         <Reveal delay={0.1}>
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-clay">About</p>
-            <h1 className="mt-4 font-display text-5xl font-semibold leading-tight text-ink sm:text-6xl">A visual designer working between brand, space, and story.</h1>
+
+            <h1 className="font-display text-5xl font-medium leading-tight text-ink sm:text-6xl">A visual designer working between brand, space, and story.</h1>
             <p className="mt-6 text-lg leading-8 text-ink/68">
               I am a final-year Applied Arts student interested in visual communication, branding, spatial experiences, and production design. I enjoy building visual stories from research, sketches, moodboards, and materials into complete design presentations.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-lg border border-ink/10 bg-pearl p-5">
+              <div className="border-t border-ink/15 pt-4">
                 <p className="text-sm font-bold uppercase tracking-[0.16em] text-moss">Education</p>
                 <p className="mt-3 leading-7 text-ink/72">4th year Applied Arts student focused on interior, retail, visual communication, and presentation design.</p>
               </div>
-              <div className="rounded-lg border border-ink/10 bg-pearl p-5">
+              <div className="border-t border-ink/15 pt-4">
                 <p className="text-sm font-bold uppercase tracking-[0.16em] text-moss">Philosophy</p>
                 <p className="mt-3 leading-7 text-ink/72">A strong concept should be understandable in the plan, felt in the material palette, and memorable in the final image.</p>
               </div>
@@ -53,7 +53,7 @@ export default function AboutPage() {
         <div className="mt-8 grid gap-4 md:grid-cols-4">
           {interests.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.06}>
-              <div className="h-full rounded-lg border border-ink/10 bg-pearl p-6">
+              <div className="h-full border-t border-ink/15 pt-5">
                 <item.icon className="text-clay" size={28} />
                 <h3 className="mt-5 font-display text-2xl font-semibold text-ink">{item.title}</h3>
                 <p className="mt-3 leading-7 text-ink/64">{item.text}</p>
@@ -65,7 +65,7 @@ export default function AboutPage() {
 
       <section className="mx-auto max-w-7xl pb-20">
         <Reveal>
-          <div className="rounded-lg bg-ink p-8 text-paper sm:p-12">
+          <div className="bg-ink p-8 text-paper sm:p-12">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-paper/55">Tools</p>
             <div className="mt-6 flex flex-wrap gap-3">
               {tools.map((tool) => (
